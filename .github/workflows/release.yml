@@ -1,0 +1,52 @@
+name: Publish Release
+
+on:
+  push:
+    tags:
+      - v*.*.*
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Validate release tag
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          $plugin = Get-Content src/Flow.Launcher.Plugin.ChineseConverter/plugin.json -Raw | ConvertFrom-Json
+          if ('v' + $plugin.Version -ne '${{ github.ref_name }}') {
+            throw "Tag ${{ github.ref_name }} does not match plugin version $($plugin.Version)."
+          }
+
+      - name: Restore
+        run: dotnet restore Flow.Launcher.Plugin.ChineseConverter.sln
+
+      - name: Test
+        run: dotnet test tests/Flow.Launcher.Plugin.ChineseConverter.Tests/Flow.Launcher.Plugin.ChineseConverter.Tests.csproj -c Release --no-restore
+
+      - name: Build plugin package
+        shell: pwsh
+        run: |
+          dotnet build src/Flow.Launcher.Plugin.ChineseConverter/Flow.Launcher.Plugin.ChineseConverter.csproj -c Release --no-restore -o artifacts/plugin
+          Get-ChildItem artifacts/plugin -Filter *.pdb | Remove-Item -Force
+          Compress-Archive -Path artifacts/plugin/* -DestinationPath Flow.Launcher.Plugin.ChineseConverter.zip
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Flow.Launcher.Plugin.ChineseConverter.zip
+          generate_release_notes: true

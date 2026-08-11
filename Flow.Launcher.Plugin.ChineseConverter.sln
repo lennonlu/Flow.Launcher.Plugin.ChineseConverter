@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Flow.Launcher.Plugin.ChineseConverter", "src\Flow.Launcher.Plugin.ChineseConverter\Flow.Launcher.Plugin.ChineseConverter.csproj", "{92BEF6C5-D85A-42B8-BD25-0E3E742806E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Flow.Launcher.Plugin.ChineseConverter.Tests", "tests\Flow.Launcher.Plugin.ChineseConverter.Tests\Flow.Launcher.Plugin.ChineseConverter.Tests.csproj", "{574EBEE1-2523-4CA3-AF78-498850F49E48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Flow.Launcher.Plugin.ChineseConverter.Benchmarks", "benchmarks\Flow.Launcher.Plugin.ChineseConverter.Benchmarks\Flow.Launcher.Plugin.ChineseConverter.Benchmarks.csproj", "{290DBDDE-3043-4686-9187-9DEED50D789B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{92BEF6C5-D85A-42B8-BD25-0E3E742806E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92BEF6C5-D85A-42B8-BD25-0E3E742806E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92BEF6C5-D85A-42B8-BD25-0E3E742806E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92BEF6C5-D85A-42B8-BD25-0E3E742806E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{574EBEE1-2523-4CA3-AF78-498850F49E48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{574EBEE1-2523-4CA3-AF78-498850F49E48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{574EBEE1-2523-4CA3-AF78-498850F49E48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{574EBEE1-2523-4CA3-AF78-498850F49E48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{290DBDDE-3043-4686-9187-9DEED50D789B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{290DBDDE-3043-4686-9187-9DEED50D789B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{290DBDDE-3043-4686-9187-9DEED50D789B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{290DBDDE-3043-4686-9187-9DEED50D789B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

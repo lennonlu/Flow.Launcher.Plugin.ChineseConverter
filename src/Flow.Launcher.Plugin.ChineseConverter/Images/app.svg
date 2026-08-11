@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#e8f0fe"/>
+
+  <rect x="16" y="18" width="70" height="70" rx="15" fill="#1a73e8"/>
+  <text x="51" y="69" text-anchor="middle" font-family="Microsoft YaHei, Microsoft JhengHei, sans-serif" font-size="43" font-weight="700" fill="#fff">简</text>
+
+  <rect x="42" y="42" width="70" height="70" rx="15" fill="#fff" stroke="#1a73e8" stroke-width="4"/>
+  <text x="77" y="91" text-anchor="middle" font-family="Microsoft YaHei, Microsoft JhengHei, sans-serif" font-size="43" font-weight="700" fill="#1a73e8">繁</text>
+
+  <path d="M88 27h17m0 0-6-6m6 6-6 6" fill="none" stroke="#185abc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 101H22m0 0 6 6m-6-6 6-6" fill="none" stroke="#185abc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

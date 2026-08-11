@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Flow.Launcher.Plugin.ChineseConverter\Flow.Launcher.Plugin.ChineseConverter.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.flowlauncher.com/schemas/plugin.schema.json",
+  "ID": "621d4d5c-cf05-4031-a427-11688b0767b3",
+  "ActionKeyword": "st",
+  "Name": "简繁转换",
+  "Description": "快速在简体中文、通用繁体、台湾繁体和香港繁体之间转换",
+  "Author": "lennonlu",
+  "Version": "0.1.0",
+  "Language": "CSharp",
+  "MinimumAppVersion": "2.1.1",
+  "Website": "https://github.com/lennonlu/Flow.Launcher.Plugin.ChineseConverter",
+  "IcoPath": "Images\\app.svg",
+  "ExecuteFileName": "Flow.Launcher.Plugin.ChineseConverter.dll"
+}
