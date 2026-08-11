@@ -1,27 +1,39 @@
-# 简繁转换（Flow Launcher 插件）
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-输入 `st <文本>`，插件会根据文本类型即时返回转换结果：
+# Chinese Converter for Flow Launcher
 
-- 简体文本：通用繁体、台湾繁体（地区用词）、香港繁体（地区用词）。
-- 繁体文本：通用简体。
-- 简繁混合或无法判断：以上四种结果全部显示。
+A fast, local Simplified and Traditional Chinese converter for
+[Flow Launcher](https://www.flowlauncher.com/). Use the action keyword `st` to convert text as you type.
 
-选中结果按 Enter 会复制到剪贴板并关闭 Flow Launcher，也可以按 Ctrl+C 复制。
+## Features
 
-## 安装
+| Input | Results |
+| --- | --- |
+| Simplified Chinese | General Traditional, Taiwan Traditional with regional phrases, and Hong Kong Traditional with regional phrases |
+| Traditional Chinese | General Simplified |
+| Mixed or ambiguous text | All four conversion variants |
 
-要求 Flow Launcher 2.1.1 或更新版本。
+Select a result and press Enter to copy it to the clipboard and close Flow Launcher. Ctrl+C also copies the selected result.
 
-从 [Releases](https://github.com/lennonlu/Flow.Launcher.Plugin.ChineseConverter/releases/latest)
-下载 `Flow.Launcher.Plugin.ChineseConverter.zip`，然后在 Flow Launcher 中输入：
+All conversion runs locally. The plugin uses OpenCCNET 1.1.0 in maximum-matching mode and an OpenCC-based Hong Kong phrase dictionary. Dictionary paths are resolved from the plugin directory, so conversion does not depend on Flow Launcher's working directory.
+
+## Installation
+
+Flow Launcher 2.1.1 or later is required.
+
+1. Download `Flow.Launcher.Plugin.ChineseConverter.zip` from the
+   [latest release](https://github.com/lennonlu/Flow.Launcher.Plugin.ChineseConverter/releases/latest).
+2. In Flow Launcher, run:
 
 ```text
-pm install <下载后的 ZIP 路径>
+pm install <path to the downloaded ZIP>
 ```
 
-## 开发
+3. Restart Flow Launcher, then enter `st <text>`.
 
-要求：.NET 9 SDK。
+## Development
+
+.NET 9 SDK is required.
 
 ```powershell
 dotnet restore
@@ -31,13 +43,8 @@ dotnet build -c Release src/Flow.Launcher.Plugin.ChineseConverter
 ./scripts/install-local.ps1
 ```
 
-首次安装使用 `./scripts/install-local.ps1`。更新已安装的开发版本时使用
-`./scripts/install-local.ps1 -Replace`；如果 Flow 正在运行并锁定 DLL，请先退出 Flow。
-安装完成后请重启 Flow Launcher。
-
-转换核心使用 OpenCCNET 1.1.0 的最大匹配模式；香港地区短语在 OpenCC 词表基础上使用最长匹配，
-所有字典均从插件自身目录加载，不依赖 Flow Launcher 的当前工作目录。
+Use `./scripts/install-local.ps1 -Replace` to update an existing development installation. Exit Flow Launcher first if it is locking the plugin DLL, then restart Flow after installation.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
