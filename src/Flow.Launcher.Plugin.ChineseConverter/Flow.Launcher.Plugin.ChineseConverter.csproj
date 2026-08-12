@@ -5,6 +5,7 @@
     <OutputType>Library</OutputType>
     <RootNamespace>Flow.Launcher.Plugin.ChineseConverter</RootNamespace>
     <AssemblyName>Flow.Launcher.Plugin.ChineseConverter</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
@@ -12,6 +13,10 @@
   <ItemGroup>
     <PackageReference Include="Flow.Launcher.Plugin" Version="5.2.0" ExcludeAssets="runtime" />
     <PackageReference Include="OpenCCNET" Version="1.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Flow.Launcher.Plugin.ChineseConverter.Tests" />
   </ItemGroup>
 
   <ItemGroup>

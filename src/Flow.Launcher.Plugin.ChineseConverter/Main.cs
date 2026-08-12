@@ -6,9 +6,20 @@ public sealed class Main : IPlugin
 {
     private const string ClassName = nameof(Main);
     private const string IconPath = "Images/app.svg";
+    private readonly Func<string, bool> _copyText;
 
     private PluginInitContext? _context;
     private ChineseConversionService? _converter;
+
+    public Main()
+        : this(ClipboardWriter.TrySetText)
+    {
+    }
+
+    internal Main(Func<string, bool> copyText)
+    {
+        _copyText = copyText ?? throw new ArgumentNullException(nameof(copyText));
+    }
 
     public void Init(PluginInitContext context)
     {
@@ -57,7 +68,7 @@ public sealed class Main : IPlugin
         }
     }
 
-    private Result CreateResult(ConversionVariant variant)
+    internal Result CreateResult(ConversionVariant variant)
     {
         var convertedText = variant.Text;
         return new Result
@@ -68,11 +79,7 @@ public sealed class Main : IPlugin
             IcoPath = IconPath,
             Score = variant.Score,
             AddSelectedCount = false,
-            Action = _ =>
-            {
-                _context!.API.CopyToClipboard(convertedText);
-                return true;
-            },
+            Action = _ => _copyText(convertedText),
         };
     }
 
