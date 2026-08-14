@@ -7,18 +7,20 @@ public sealed class Main : IPlugin
     private const string ClassName = nameof(Main);
     private const string IconPath = "Images/app.svg";
     private readonly Func<string, bool> _copyText;
+    private readonly Func<string?> _readClipboardText;
 
     private PluginInitContext? _context;
     private ChineseConversionService? _converter;
 
     public Main()
-        : this(ClipboardWriter.TrySetText)
+        : this(ClipboardWriter.TrySetText, ClipboardWriter.TryGetText)
     {
     }
 
-    internal Main(Func<string, bool> copyText)
+    internal Main(Func<string, bool> copyText, Func<string?>? readClipboardText = null)
     {
         _copyText = copyText ?? throw new ArgumentNullException(nameof(copyText));
+        _readClipboardText = readClipboardText ?? (() => null);
     }
 
     public void Init(PluginInitContext context)
@@ -47,6 +49,7 @@ public sealed class Main : IPlugin
 
         try
         {
+            text = RestoreMultilineClipboardText(text, _readClipboardText());
             return GetConverter().Convert(text)
                 .Select(CreateResult)
                 .ToList();
@@ -73,7 +76,9 @@ public sealed class Main : IPlugin
         var convertedText = variant.Text;
         return new Result
         {
-            Title = convertedText,
+            // Flow Launcher renders result titles on a single line. Keep every line
+            // visible in the preview while preserving the original text for copying.
+            Title = CreateSingleLinePreview(convertedText),
             SubTitle = $"{variant.Label} · Enter 复制",
             CopyText = convertedText,
             IcoPath = IconPath,
@@ -81,6 +86,28 @@ public sealed class Main : IPlugin
             AddSelectedCount = false,
             Action = _ => _copyText(convertedText),
         };
+    }
+
+    private static string CreateSingleLinePreview(string text) =>
+        text.Replace("\r\n", " ↵ ", StringComparison.Ordinal)
+            .Replace("\r", " ↵ ", StringComparison.Ordinal)
+            .Replace("\n", " ↵ ", StringComparison.Ordinal);
+
+    internal static string RestoreMultilineClipboardText(string queryText, string? clipboardText)
+    {
+        if (queryText.IndexOfAny(['\r', '\n']) >= 0 || string.IsNullOrEmpty(clipboardText))
+        {
+            return queryText;
+        }
+
+        var firstLineEnd = clipboardText.IndexOfAny(['\r', '\n']);
+        if (firstLineEnd < 0 ||
+            !queryText.Equals(clipboardText[..firstLineEnd], StringComparison.Ordinal))
+        {
+            return queryText;
+        }
+
+        return clipboardText;
     }
 
     private ChineseConversionService GetConverter() =>
