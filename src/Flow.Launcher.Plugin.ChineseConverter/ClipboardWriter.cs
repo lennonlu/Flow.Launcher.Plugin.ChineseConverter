@@ -9,6 +9,55 @@ internal static partial class ClipboardWriter
     private const int RetryCount = 8;
     private const int RetryDelayMilliseconds = 40;
 
+    public static string? TryGetText()
+    {
+        if (!IsClipboardFormatAvailable(ClipboardFormatUnicodeText))
+        {
+            return null;
+        }
+
+        for (var attempt = 0; attempt < RetryCount; attempt++)
+        {
+            if (OpenClipboard(0))
+            {
+                try
+                {
+                    var memory = GetClipboardData(ClipboardFormatUnicodeText);
+                    if (memory == 0)
+                    {
+                        return null;
+                    }
+
+                    var buffer = GlobalLock(memory);
+                    if (buffer == 0)
+                    {
+                        return null;
+                    }
+
+                    try
+                    {
+                        return Marshal.PtrToStringUni(buffer);
+                    }
+                    finally
+                    {
+                        GlobalUnlock(memory);
+                    }
+                }
+                finally
+                {
+                    CloseClipboard();
+                }
+            }
+
+            if (attempt < RetryCount - 1)
+            {
+                Thread.Sleep(RetryDelayMilliseconds);
+            }
+        }
+
+        return null;
+    }
+
     public static bool TrySetText(string text)
     {
         if (string.IsNullOrEmpty(text))
@@ -95,6 +144,13 @@ internal static partial class ClipboardWriter
     [LibraryImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool EmptyClipboard();
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool IsClipboardFormatAvailable(uint format);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    private static partial nint GetClipboardData(uint format);
 
     [LibraryImport("user32.dll", SetLastError = true)]
     private static partial nint SetClipboardData(uint format, nint memoryHandle);
